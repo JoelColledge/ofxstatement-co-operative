@@ -1,0 +1,14 @@
+*.pyc
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.coverage
+.pytest_cache/
+.mypy_cache/
+*.swp
+*.ofx
+*.csv
+!tests/*.csv
+.claude/
