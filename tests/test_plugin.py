@@ -17,26 +17,31 @@ def test_parse_sample() -> None:
 
     assert stmt.currency == "GBP"
     assert stmt.account_type == "CHECKING"
-    assert len(stmt.lines) == 4
+    assert len(stmt.lines) == 5
 
     # Lines come out in the file order.
-    first, second, third, fourth = stmt.lines
+    first, second, third, fourth, fifth = stmt.lines
 
     assert first.date.strftime("%Y-%m-%d") == "2026-05-08"
-    assert first.amount == Decimal("-15.00")
-    assert first.trntype == "DIRECTDEBIT"
-    assert "UNICEF" in first.memo
+    assert first.amount == Decimal("-10.00")
+    assert first.trntype == "XFER"
+    assert "TFR 1234" in first.memo
 
-    assert second.trntype == "XFER"
-    assert second.amount == Decimal("-12.00")
+    assert second.date.strftime("%Y-%m-%d") == "2026-05-08"
+    assert second.amount == Decimal("-15.00")
+    assert second.trntype == "DIRECTDEBIT"
+    assert "UNICEF" in second.memo
 
-    assert third.trntype == "POS"
-    assert third.amount == Decimal("-10.32")
+    assert third.trntype == "XFER"
+    assert third.amount == Decimal("-12.00")
 
-    assert fourth.trntype == "CREDIT"
-    assert fourth.amount == Decimal("2000.00")
+    assert fourth.trntype == "POS"
+    assert fourth.amount == Decimal("-10.32")
 
-    assert stmt.end_balance == Decimal("1771.94")
+    assert fifth.trntype == "CREDIT"
+    assert fifth.amount == Decimal("2000.00")
+
+    assert stmt.end_balance == Decimal("1761.94")
     # Oldest row has balance 1809.26 after +2000.00, so start = -190.74.
     assert stmt.start_balance == Decimal("-190.74")
     assert stmt.start_date.strftime("%Y-%m-%d") == "2025-12-01"

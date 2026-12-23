@@ -135,6 +135,7 @@ def _set_balances(stmt: Statement, data_rows: List[List[str]]) -> None:
     if not parsed:
         return
 
+    parsed.reverse()
     parsed.sort(key=lambda x: x[0])
     oldest_date, oldest_amount, oldest_balance = parsed[0]
     newest_date, _, newest_balance = parsed[-1]
